@@ -1,0 +1,172 @@
+	eyeball "eye_right" "ValveBiped.Bip01_Head1" -1.625860 -3.762124 59.233894 "Face" 2 4 "iris_unused" 0.63
+	eyeball "eye_left" "ValveBiped.Bip01_Head1" 1.625860 -3.762125 59.233894 "Face" 2 -4 "iris_unused" 0.63
+
+	
+	eyelid upper_right "head.vta" lowerer 14 -0.17 neutral 0 0 raiser 13 0.17 split 1  eyeball "eye_right"
+	eyelid lower_right "head.vta" lowerer 0 0      neutral 0 0 raiser 0 0     split 1  eyeball "eye_right"
+	eyelid upper_left "head.vta"  lowerer 14 -0.17 neutral 0 0 raiser 13 0.17 split -1 eyeball "eye_left"
+	eyelid lower_left "head.vta"  lowerer 0 0      neutral 0 0 raiser 0 0     split -1 eyeball "eye_left"
+	
+	
+	/*//老眨眼
+	eyelid upper_right "head.vta" lowerer 15 -0.51 neutral 0 0.22 raiser 0 0.39 split 1 eyeball "eye_right"
+	eyelid lower_right "head.vta" lowerer 0 -0.57 neutral 0 -0.57 raiser 0 -0.27 split 1 eyeball "eye_right"
+	eyelid upper_left "head.vta" lowerer 16 -0.51 neutral 0 0.22 raiser 0 0.39 split -1 eyeball "eye_left"
+	eyelid lower_left "head.vta" lowerer 0 -0.57 neutral 0 -0.57 raiser 0 -0.27 split -1 eyeball "eye_left"
+	*/
+	mouth 0 "mouth" "ValveBiped.Bip01_Head1" 0 1 0
+
+	flexfile "head.vta" 
+	{
+		defaultflex frame 0
+	
+		flexpair "BQ1" 1 frame 1	decay 0.35		//闭眼
+		flexpair "BQ2" 1 frame 2	decay 1.0		//v嘴
+		flexpair "BQ3" 1 frame 3 	decay 1.0		//Λ嘴
+		flexpair "BQ4" 1 frame 4	decay 1.0		//Λ嘴+收缩嘴
+		flex "BQ5" frame 5			decay 1.0		//Wa小
+		flex "BQ5B" frame 5			decay 1.0		//Wa小
+		flexpair "BQ6" 1 frame 6	decay 1.0		//Wa大
+		flexpair "BQ6B" 1 frame 6	decay 1.0		//Wa大
+		flexpair "BQ6C" 1 frame 6	decay 1.0		//Wa大
+		flexpair "BQ6D" 1 frame 6	decay 1.0		//Wa大
+		flex "BQ7" frame 7			decay 1.0		//O小
+		flexpair "BQ7B" 1 frame 7	decay 1.0		//O小
+		flexpair "BQ8" 1 frame 8	decay 1.0		//O大
+		flexpair "BQ9" 1 frame 9  	decay 1.0		//ω
+		flexpair "BQ10" 1 frame 10	decay 1.0		//困惑眉
+		flexpair "BQ11" 1 frame 11	decay 1.0		//生气眉
+		flexpair "BQ11B" 1 frame 11	decay 1.0		//生气眉
+		flexpair "BQ12" 1 frame 12	decay 1.0		//上抬眉
+		
+		//新眨眼配套 
+		//Already in eyelid lines:flexpair "BQ13" 1 frame 13	decay 0.35		//眼向上
+		//Already in eyelid lines:flexpair "BQ14" 1 frame 14	decay 0.35		//眼向下
+		
+		//老眨眼配套
+		//Already in eyelid lines:flexpair "BQ15" 1 frame 15	decay 0.35		//右闭眼
+		//Already in eyelid lines:flexpair "BQ16" 1 frame 16	decay 0.35		//左闭眼
+	}
+	
+	
+flexcontroller mouth smile
+flexcontroller eyelid right_lid_raiser left_lid_raiser 
+flexcontroller eyelid right_lid_tightener left_lid_tightener
+flexcontroller eyelid right_lid_droop left_lid_droop
+flexcontroller eyelid right_lid_closer left_lid_closer
+flexcontroller eyelid half_closed
+flexcontroller eyelid blink
+
+flexcontroller brow right_inner_raiser left_inner_raiser
+flexcontroller brow right_outer_raiser left_outer_raiser 
+flexcontroller brow right_lowerer left_lowerer
+flexcontroller nose right_cheek_raiser left_cheek_raiser
+flexcontroller nose right_wrinkler left_wrinkler dilator
+
+flexcontroller mouth right_upper_raiser left_upper_raiser 
+flexcontroller mouth right_corner_puller left_corner_puller
+flexcontroller mouth right_corner_depressor left_corner_depressor
+flexcontroller mouth chin_raiser
+flexcontroller phoneme right_part left_part 
+flexcontroller phoneme right_puckerer left_puckerer 
+flexcontroller phoneme range 0 2 right_funneler left_funneler 
+flexcontroller phoneme right_stretcher left_stretcher
+flexcontroller phoneme bite presser tightener jaw_clencher
+flexcontroller phoneme range 0 2.0 jaw_drop
+flexcontroller phoneme right_mouth_drop left_mouth_drop 
+flexcontroller mouth right_cheek_puffer left_cheek_puffer
+flexcontroller mouth range -1 1 mouth_sideways
+flexcontroller mouth range -1 1 jaw_sideways
+
+flexcontroller mouth lower_lip
+flexcontroller eyelid range -30 30 eyes_updown eyes_rightleft
+
+localvar BQFIX1R
+localvar BQFIX1L
+localvar BQFIX2
+localvar BQFIX3
+localvar BQFIX4
+localvar right_open
+localvar left_open
+localvar right_lip_suppressor
+localvar left_lip_suppressor
+localvar right_depressor_suppressor
+localvar left_depressor_suppressor
+localvar right_corner_suppressor
+localvar left_corner_suppressor
+localvar right_drop_suppressor
+localvar left_drop_suppressor
+localvar right_drop
+localvar left_drop
+	
+
+	
+//新眨眼
+%BQ1R = right_lid_closer + blink * (1 - right_lid_closer) + right_lid_droop * 0.2 
+%BQ1L = left_lid_closer + blink * (1 - left_lid_closer) + left_lid_droop * 0.2    
+
+/*
+//老眨眼
+%upper_right_raiser = right_lid_raiser * (1 - right_lid_droop * 0.8) * (1 - right_lid_closer) * (1 - blink)
+%upper_right_neutral = (1 - right_lid_droop * 0.8) * (1 - right_lid_raiser) * (1 - right_lid_closer) * (1 - blink)
+%upper_right_lowerer = right_lid_closer + blink * (1 - right_lid_closer)
+%upper_left_raiser = left_lid_raiser * (1 - left_lid_droop * 0.8) * (1 - left_lid_closer) * (1 - blink)
+%upper_left_neutral = (1 - left_lid_droop * 0.8) * (1 - left_lid_raiser) * (1 - left_lid_closer) * (1 - blink)
+%upper_left_lowerer = left_lid_closer + blink * (1 - left_lid_closer)
+%lower_right_raiser = right_lid_closer + blink * 0.5 * (1 - right_lid_closer)
+%lower_right_neutral = (1 - right_lid_closer) * (1 - 0.5 * blink) * (1 - right_lid_tightener * 0.5) * (1 - right_cheek_raiser * 0.25)
+%lower_right_lowerer = 0
+%lower_left_raiser = left_lid_closer + blink * 0.5 * (1 - left_lid_closer)
+%lower_left_neutral = (1 - left_lid_closer) * (1 - 0.5 * blink) * (1 - left_lid_tightener * 0.5) * (1 - left_cheek_raiser * 0.25)
+%lower_left_lowerer = 0
+*/
+
+%BQ10R = right_inner_raiser * (1 - right_outer_raiser) * (1 - right_lowerer)
+%BQ10L = left_inner_raiser * (1 - left_outer_raiser) * (1 - left_lowerer)
+%BQ11R = right_outer_raiser * (1 - right_inner_raiser) * (1 - right_lowerer)
+%BQ11L = left_outer_raiser * (1 - left_inner_raiser) * (1 - left_lowerer)
+%BQ12R = right_inner_raiser * right_outer_raiser * (1 - right_lowerer)
+%BQ12L = left_inner_raiser * left_outer_raiser * (1 - left_lowerer)
+%BQ11BR = right_lowerer
+%BQ11BL = left_lowerer
+%BQFIX1R = right_cheek_raiser
+%BQFIX1L = left_cheek_raiser
+%BQFIX3 = dilator
+%right_open = smile + right_part * (1 - smile) + right_puckerer + right_funneler + right_upper_raiser * 0.5 + lower_lip * 0.5
+%left_open = smile + left_part * (1 - smile) + left_puckerer + left_funneler + left_upper_raiser * 0.5 + lower_lip * 0.5
+%right_lip_suppressor = 1 / %right_open * (1 - presser) * (1 - bite)
+%left_lip_suppressor = 1 / %left_open * (1 - presser) * (1 - bite)
+%BQ2R = right_upper_raiser * right_upper_raiser * 0.5 * %right_lip_suppressor
+%BQ2L = left_upper_raiser * left_upper_raiser * 0.5 * %left_lip_suppressor
+%BQ6R = right_part * right_part * %right_lip_suppressor * (1 - smile)
+%BQ6L = left_part * left_part * %left_lip_suppressor * (1 - smile)
+%BQ7 = smile * smile * 0.5 * (%right_lip_suppressor + %left_lip_suppressor)
+%BQ8R = right_puckerer * right_puckerer * %right_lip_suppressor
+%BQ8L = left_puckerer * left_puckerer * %left_lip_suppressor
+%BQ7BR = right_funneler * right_funneler * %right_lip_suppressor
+%BQ7BL = left_funneler * left_funneler * %left_lip_suppressor
+%BQ4R = chin_raiser * (1 - jaw_drop * 0.5) * (1 - bite) * (1 - 0.6 * (%BQ6R + %BQ8R + %BQ7BR)) * (1 - smile)
+%BQ4L = chin_raiser * (1 - jaw_drop * 0.5) * (1 - bite) * (1 - 0.6 * (%BQ6L + %BQ8L + %BQ7BL)) * (1 - smile)
+%right_depressor_suppressor = 1 / (%BQ8R * 0.8 + %BQ7BR * 0.8 + %BQ4R + bite + right_corner_puller + right_stretcher + right_corner_depressor) * (1 - jaw_drop * 0.5) * (1 - smile * 0.5)
+%left_depressor_suppressor = 1 / (%BQ8L * 0.8 + %BQ7BL * 0.8 + %BQ4L + bite + left_corner_puller + left_stretcher + left_corner_depressor) * (1 - jaw_drop * 0.5) * (1 - smile * 0.5)
+%BQ3R = right_corner_depressor * right_corner_depressor * %right_depressor_suppressor
+%BQ3L = left_corner_depressor * left_corner_depressor * %left_depressor_suppressor
+%right_corner_suppressor = 1 / (%BQ8R * 0.8 + %BQ7BR * 0.8 + %BQ4R + bite + right_corner_puller + right_stretcher + right_corner_depressor) * (1 - jaw_drop * 0.5) * (1 - smile)
+%left_corner_suppressor = 1 / (%BQ8L * 0.8 + %BQ7BL * 0.8 + %BQ4L + bite + left_corner_puller + left_stretcher + left_corner_depressor) * (1 - jaw_drop * 0.5) * (1 - smile)
+%BQ2R = right_corner_puller * right_corner_puller * %right_corner_suppressor
+%BQ2L = left_corner_puller * left_corner_puller * %left_corner_suppressor
+%BQ9R = right_stretcher * right_stretcher * %right_corner_suppressor
+%BQ9L = left_stretcher * left_stretcher * %left_corner_suppressor
+%BQ5B = bite
+%BQFIX2 = presser + (1 - presser) * tightener
+%BQFIX4 = jaw_clencher * jaw_clencher / (jaw_clencher + jaw_drop)
+%right_drop_suppressor = 1 / (0.5 * %right_open + right_mouth_drop) * (1 - presser) * (1 - bite)
+%left_drop_suppressor = 1 / (0.5 * %left_open + left_mouth_drop) * (1 - presser) * (1 - bite)
+%right_drop = right_mouth_drop * right_mouth_drop * %right_drop_suppressor
+%left_drop = left_mouth_drop * left_mouth_drop * %left_drop_suppressor
+%BQ6BR = jaw_drop * (1 - %right_drop) * jaw_drop / (jaw_clencher + jaw_drop)
+%BQ6BL = jaw_drop * (1 - %left_drop) * jaw_drop / (jaw_clencher + jaw_drop)
+%BQ6CR = jaw_drop * %right_drop * jaw_drop / (jaw_clencher + jaw_drop)
+%BQ6CL = jaw_drop * %left_drop * jaw_drop / (jaw_clencher + jaw_drop)
+%BQ5 = lower_lip * lower_lip * 0.25 * (%right_lip_suppressor + %left_lip_suppressor) * (1 - 0.5 * (%BQ6CR + %BQ6CL))
+%mouth = %BQ6CR * 0.5 + %BQ6CL * 0.5 + %BQ7BR * 0.35 + %BQ7BL * 0.35 + %BQ8R * 0.25 + %BQ8L * 0.25 + %BQ6R * 0.35 + %BQ6L * 0.35 + %BQ5B * 0.5 + %BQ7 + %BQ5 * 0.4

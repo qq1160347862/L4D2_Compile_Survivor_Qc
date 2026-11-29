@@ -1,0 +1,134 @@
+// by Starfelll
+
+$Animation "corrective_animation" "anims/light_model_amims.dmx" {
+	NoBoneRealign
+	frame 0 0
+}
+
+
+// $DeclareSequence "Biker"
+$seq_survivor "Biker"
+
+$Sequence "animHack" {
+	"anims/light_model_amims.dmx" frame 349 359
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	fps 30
+	ikrule "rhand" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 10 10 target 0
+	ikrule "lhand" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 10 10 target 1
+	ikrule "rfoot" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 10 10 target 2
+	ikrule "lfoot" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 10 10 target 3
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+$Sequence "dlc1_intro_male_idle" {
+	"anims/light_model_amims.dmx" frame 359 600
+	fadein 0.2
+	fadeout 0.2
+	addlayer "INTROIDLENOISE"
+	fps 30
+	loop
+	// ikrule "lhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 241 241 target 1 usesequence 
+	// ikrule "rhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 241 241 target 0 usesequence 
+	// ikrule "rfoot" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 241 241 target 2 usesequence 
+	// ikrule "lfoot" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 241 241 target 3 usesequence 
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+$Sequence "dlc1_intro_male_leanup" {
+	"anims/light_model_amims.dmx" frame 600 720
+	activity "ACT_DLCINTRO_01" -1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	// ikrule "lhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 120 120 target 1
+	// ikrule "rhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 120 120 target 0
+	// ikrule "lfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 120 120 target 3
+	// ikrule "rfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 120 120 target 2
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+$Sequence "dlc1_intro_male_leanleft" {
+	"anims/light_model_amims.dmx" frame 730 845
+	activity "ACT_DLCINTRO_02" -1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	// ikrule "lhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 125 125 target 1
+	// ikrule "rhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 125 125 target 0
+	// ikrule "lfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 125 125 target 3
+	// ikrule "rfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 125 125 target 2
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+$Sequence "dlc1_intro_male_headnod" {
+	"anims/light_model_amims.dmx" frame 845 873
+	activity "ACT_DLCINTRO_03" -1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	// ikrule "lhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 28 28 target 1
+	// ikrule "rhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 28 28 target 0
+	// ikrule "lfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 28 28 target 3
+	// ikrule "rfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 28 28 target 2
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+$Sequence "dlc1_intro_male_handflipR" {
+	"anims/light_model_amims.dmx" frame 873 913
+	activity "ACT_DLCINTRO_04" -1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	// ikrule "lhand" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 40 40 target 1
+	// ikrule "rhand" release contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 40 40 target 0
+	// ikrule "lfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 40 40 target 3
+	// ikrule "rfoot" touch "" contact 0 fakeorigin 0 0 0 fakerotate 0 0 0 floor 0 height 0 radius 0 range 0 0 40 40 target 2
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}
+
+// $DeclareSequence "ragdoll"
+$seq_ragdoll
+
+$Sequence "INTROIDLENOISE" {
+	"anims/light_model_amims.dmx" frame 913 1155
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	iklock "lfoot" 1 0
+	iklock "rfoot" 1 0
+	fps 30
+	loop
+	walkframe 242
+	scale $scale_fix$
+	origin 0 0 $pps_z_delta$
+	NoBoneRealign
+}

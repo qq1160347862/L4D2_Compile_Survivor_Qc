@@ -1,0 +1,436 @@
+
+// The 32 below is a guess until further is known about the format.
+$animblocksize 32
+
+$bonesaveframe "ValveBiped.Bip01_Pelvis" position
+
+$poseparameter "body_pitch" -90 90 loop 360
+$poseparameter "body_yaw" -90 90 loop 360
+$poseparameter "head_pitch" -90 90 loop 360
+$poseparameter "head_yaw" -90 90 loop 360
+$poseparameter "gesture_height" 1 -1 loop 0
+$poseparameter "gesture_width" 1 -1 loop 0
+
+$ikchain "rhand" "ValveBiped.Bip01_R_Hand" knee 0.707 0.707 0
+$ikchain "lhand" "ValveBiped.Bip01_L_Hand" knee 0.707 0.707 0
+$ikchain "rfoot" "ValveBiped.Bip01_R_Foot" knee 0.707 -0.707 0
+$ikchain "lfoot" "ValveBiped.Bip01_L_Foot" knee 0.707 -0.707 0
+
+$ikautoplaylock "rfoot" 1 0.1
+$ikautoplaylock "lfoot" 1 0.1
+
+$weightlist "weights_namvet_gesture_head_downapexDelta" {
+	 "ValveBiped.Bip01_Pelvis" 1
+	 "ValveBiped.Bip01_Spine" 1
+	 "ValveBiped.Bip01_Spine1" 1
+	 "ValveBiped.Bip01_Spine2" 1
+	 "ValveBiped.Bip01_Spine4" 1
+	 "ValveBiped.Bip01_R_Clavicle" 1
+	 "ValveBiped.Bip01_R_UpperArm" 1
+	 "ValveBiped.Bip01_R_Forearm" 1
+	 "ValveBiped.Bip01_L_Clavicle" 1
+	 "ValveBiped.Bip01_L_UpperArm" 1
+	 "ValveBiped.Bip01_L_Forearm" 1
+	 "ValveBiped.Bip01_L_Hand" 1
+	 "ValveBiped.Bip01_R_Thigh" 0
+	 "ValveBiped.Bip01_R_Hand" 1
+	 "ValveBiped.Bip01_R_Knee" 0
+	 "ValveBiped.Bip01_Neck1" 1
+	 "ValveBiped.Bip01_Head1" 1
+	 "ValveBiped.Bip01_R_Calf" 0
+	 "ValveBiped.Bip01_R_Foot" 0
+	 "ValveBiped.Bip01_R_Toe0" 0
+	 "ValveBiped.Bip01_L_Thigh" 0
+	 "ValveBiped.Bip01_L_Knee" 0
+	 "ValveBiped.Bip01_L_Calf" 0
+	 "ValveBiped.Bip01_L_Foot" 0
+	 "ValveBiped.Bip01_L_Toe0" 0
+	 "ValveBiped.Bip01_L_Finger4" 1
+	 "ValveBiped.Bip01_L_Finger41" 1
+	 "ValveBiped.Bip01_L_Finger42" 1
+	 "ValveBiped.Bip01_L_Finger3" 1
+	 "ValveBiped.Bip01_L_Finger31" 1
+	 "ValveBiped.Bip01_L_Finger32" 1
+	 "ValveBiped.Bip01_L_Finger2" 1
+	 "ValveBiped.Bip01_L_Finger21" 1
+	 "ValveBiped.Bip01_L_Finger22" 1
+	 "ValveBiped.Bip01_L_Finger1" 1
+	 "ValveBiped.Bip01_L_Finger11" 1
+	 "ValveBiped.Bip01_L_Finger12" 1
+	 "ValveBiped.Bip01_L_Finger0" 1
+	 "ValveBiped.Bip01_L_Finger01" 1
+	 "ValveBiped.Bip01_L_Finger02" 1
+	 "ValveBiped.Bip01_L_Ulna" 1
+	 "ValveBiped.Bip01_L_Wrist" 1
+	 "ValveBiped.Bip01_L_Elbow" 1
+	 "ValveBiped.Bip01_R_Finger4" 1
+	 "ValveBiped.Bip01_R_Finger41" 1
+	 "ValveBiped.Bip01_R_Finger42" 1
+	 "ValveBiped.Bip01_R_Finger3" 1
+	 "ValveBiped.Bip01_R_Finger31" 1
+	 "ValveBiped.Bip01_R_Finger32" 1
+	 "ValveBiped.Bip01_R_Finger2" 1
+	 "ValveBiped.Bip01_R_Finger21" 1
+	 "ValveBiped.Bip01_R_Finger22" 1
+	 "ValveBiped.Bip01_R_Finger1" 1
+	 "ValveBiped.Bip01_R_Finger11" 1
+	 "ValveBiped.Bip01_R_Finger12" 1
+	 "ValveBiped.Bip01_R_Finger0" 1
+	 "ValveBiped.Bip01_R_Finger01" 1
+	 "ValveBiped.Bip01_R_Finger02" 1
+	 "ValveBiped.Bip01_R_Wrist" 1
+	 "ValveBiped.Bip01_R_Ulna" 1
+	 "ValveBiped.Bip01_R_Elbow" 1
+	 "ValveBiped.attachment_bandage_legL" 0
+	 "ValveBiped.attachment_bandage_armL" 1
+	 "ValveBiped.attachment_armL_T" 1
+	 "ValveBiped.attachment_armR_T" 1
+	 "ValveBiped.L_weapon_bone" 1
+	 "ValveBiped.weapon_bone" 1
+	 "ValveBiped.weapon_bone_Clip" 1
+	 "ValveBiped.weapon_bone_extra" 1
+	 "ValveBiped.forward" 1
+	 "ValveBiped.weapon_bone_Clip2" 1
+	 "ValveBiped.weapon_bone_Clip2_Bullets" 1
+	 "ValveBiped.weapon_bolt_l" 1
+	 "ValveBiped.weapon_bone_Clip_Bullets" 1
+	 "ValveBiped.weapon_bolt" 1
+	 "ValveBiped.weapon_bolt_opposite" 1
+	 "ValveBiped.weapon_charger" 1
+}
+
+$weightlist "weights_namvet_gesture_head_twistLeft" {
+	 "ValveBiped.Bip01_Pelvis" 0
+	 "ValveBiped.Bip01_Spine" 0
+	 "ValveBiped.Bip01_Spine1" 0
+	 "ValveBiped.Bip01_Spine2" 0
+	 "ValveBiped.Bip01_Spine4" 0
+	 "ValveBiped.Bip01_R_Clavicle" 0
+	 "ValveBiped.Bip01_R_UpperArm" 0
+	 "ValveBiped.Bip01_R_Forearm" 0
+	 "ValveBiped.Bip01_L_Clavicle" 0
+	 "ValveBiped.Bip01_L_UpperArm" 0
+	 "ValveBiped.Bip01_L_Forearm" 0
+	 "ValveBiped.Bip01_L_Hand" 0
+	 "ValveBiped.Bip01_R_Thigh" 0
+	 "ValveBiped.Bip01_R_Hand" 0
+	 "ValveBiped.Bip01_R_Knee" 0
+	 "ValveBiped.Bip01_Neck1" 0
+	 "ValveBiped.Bip01_Head1" 0
+	 "ValveBiped.Bip01_R_Calf" 0
+	 "ValveBiped.Bip01_R_Foot" 0
+	 "ValveBiped.Bip01_R_Toe0" 0
+	 "ValveBiped.Bip01_L_Thigh" 0
+	 "ValveBiped.Bip01_L_Knee" 0
+	 "ValveBiped.Bip01_L_Calf" 0
+	 "ValveBiped.Bip01_L_Foot" 0
+	 "ValveBiped.Bip01_L_Toe0" 0
+	 "ValveBiped.Bip01_L_Finger4" 0
+	 "ValveBiped.Bip01_L_Finger41" 0
+	 "ValveBiped.Bip01_L_Finger42" 0
+	 "ValveBiped.Bip01_L_Finger3" 0
+	 "ValveBiped.Bip01_L_Finger31" 0
+	 "ValveBiped.Bip01_L_Finger32" 0
+	 "ValveBiped.Bip01_L_Finger2" 0
+	 "ValveBiped.Bip01_L_Finger21" 0
+	 "ValveBiped.Bip01_L_Finger22" 0
+	 "ValveBiped.Bip01_L_Finger1" 0
+	 "ValveBiped.Bip01_L_Finger11" 0
+	 "ValveBiped.Bip01_L_Finger12" 0
+	 "ValveBiped.Bip01_L_Finger0" 0
+	 "ValveBiped.Bip01_L_Finger01" 0
+	 "ValveBiped.Bip01_L_Finger02" 0
+	 "ValveBiped.Bip01_L_Ulna" 0
+	 "ValveBiped.Bip01_L_Wrist" 0
+	 "ValveBiped.Bip01_L_Elbow" 0
+	 "ValveBiped.Bip01_R_Finger4" 0
+	 "ValveBiped.Bip01_R_Finger41" 0
+	 "ValveBiped.Bip01_R_Finger42" 0
+	 "ValveBiped.Bip01_R_Finger3" 0
+	 "ValveBiped.Bip01_R_Finger31" 0
+	 "ValveBiped.Bip01_R_Finger32" 0
+	 "ValveBiped.Bip01_R_Finger2" 0
+	 "ValveBiped.Bip01_R_Finger21" 0
+	 "ValveBiped.Bip01_R_Finger22" 0
+	 "ValveBiped.Bip01_R_Finger1" 0
+	 "ValveBiped.Bip01_R_Finger11" 0
+	 "ValveBiped.Bip01_R_Finger12" 0
+	 "ValveBiped.Bip01_R_Finger0" 0
+	 "ValveBiped.Bip01_R_Finger01" 0
+	 "ValveBiped.Bip01_R_Finger02" 0
+	 "ValveBiped.Bip01_R_Wrist" 0
+	 "ValveBiped.Bip01_R_Ulna" 0
+	 "ValveBiped.Bip01_R_Elbow" 0
+	 "ValveBiped.attachment_bandage_legL" 0
+	 "ValveBiped.attachment_bandage_armL" 0
+	 "ValveBiped.attachment_armL_T" 0
+	 "ValveBiped.attachment_armR_T" 0
+	 "ValveBiped.L_weapon_bone" 0
+	 "ValveBiped.weapon_bone" 0
+	 "ValveBiped.weapon_bone_Clip" 0
+	 "ValveBiped.weapon_bone_extra" 0
+	 "ValveBiped.forward" 0
+	 "ValveBiped.weapon_bone_Clip2" 0
+	 "ValveBiped.weapon_bone_Clip2_Bullets" 0
+	 "ValveBiped.weapon_bolt_l" 0
+	 "ValveBiped.weapon_bone_Clip_Bullets" 0
+	 "ValveBiped.weapon_bolt" 0
+	 "ValveBiped.weapon_bolt_opposite" 0
+	 "ValveBiped.weapon_charger" 0
+}
+
+$weightlist "weights_namvet_gesture_head_nod" {
+	 "ValveBiped.Bip01_Pelvis" 0
+	 "ValveBiped.Bip01_Spine" 0
+	 "ValveBiped.Bip01_Spine1" 0
+	 "ValveBiped.Bip01_Spine2" 0
+	 "ValveBiped.Bip01_Spine4" 0
+	 "ValveBiped.Bip01_R_Clavicle" 0
+	 "ValveBiped.Bip01_R_UpperArm" 0
+	 "ValveBiped.Bip01_R_Forearm" 0
+	 "ValveBiped.Bip01_L_Clavicle" 0
+	 "ValveBiped.Bip01_L_UpperArm" 0
+	 "ValveBiped.Bip01_L_Forearm" 0
+	 "ValveBiped.Bip01_L_Hand" 0
+	 "ValveBiped.Bip01_R_Thigh" 0
+	 "ValveBiped.Bip01_R_Hand" 0
+	 "ValveBiped.Bip01_R_Knee" 0
+	 "ValveBiped.Bip01_Neck1" 1
+	 "ValveBiped.Bip01_Head1" 1
+	 "ValveBiped.Bip01_R_Calf" 0
+	 "ValveBiped.Bip01_R_Foot" 0
+	 "ValveBiped.Bip01_R_Toe0" 0
+	 "ValveBiped.Bip01_L_Thigh" 0
+	 "ValveBiped.Bip01_L_Knee" 0
+	 "ValveBiped.Bip01_L_Calf" 0
+	 "ValveBiped.Bip01_L_Foot" 0
+	 "ValveBiped.Bip01_L_Toe0" 0
+	 "ValveBiped.Bip01_L_Finger4" 0
+	 "ValveBiped.Bip01_L_Finger41" 0
+	 "ValveBiped.Bip01_L_Finger42" 0
+	 "ValveBiped.Bip01_L_Finger3" 0
+	 "ValveBiped.Bip01_L_Finger31" 0
+	 "ValveBiped.Bip01_L_Finger32" 0
+	 "ValveBiped.Bip01_L_Finger2" 0
+	 "ValveBiped.Bip01_L_Finger21" 0
+	 "ValveBiped.Bip01_L_Finger22" 0
+	 "ValveBiped.Bip01_L_Finger1" 0
+	 "ValveBiped.Bip01_L_Finger11" 0
+	 "ValveBiped.Bip01_L_Finger12" 0
+	 "ValveBiped.Bip01_L_Finger0" 0
+	 "ValveBiped.Bip01_L_Finger01" 0
+	 "ValveBiped.Bip01_L_Finger02" 0
+	 "ValveBiped.Bip01_L_Ulna" 0
+	 "ValveBiped.Bip01_L_Wrist" 0
+	 "ValveBiped.Bip01_L_Elbow" 0
+	 "ValveBiped.Bip01_R_Finger4" 0
+	 "ValveBiped.Bip01_R_Finger41" 0
+	 "ValveBiped.Bip01_R_Finger42" 0
+	 "ValveBiped.Bip01_R_Finger3" 0
+	 "ValveBiped.Bip01_R_Finger31" 0
+	 "ValveBiped.Bip01_R_Finger32" 0
+	 "ValveBiped.Bip01_R_Finger2" 0
+	 "ValveBiped.Bip01_R_Finger21" 0
+	 "ValveBiped.Bip01_R_Finger22" 0
+	 "ValveBiped.Bip01_R_Finger1" 0
+	 "ValveBiped.Bip01_R_Finger11" 0
+	 "ValveBiped.Bip01_R_Finger12" 0
+	 "ValveBiped.Bip01_R_Finger0" 0
+	 "ValveBiped.Bip01_R_Finger01" 0
+	 "ValveBiped.Bip01_R_Finger02" 0
+	 "ValveBiped.Bip01_R_Wrist" 0
+	 "ValveBiped.Bip01_R_Ulna" 0
+	 "ValveBiped.Bip01_R_Elbow" 0
+	 "ValveBiped.attachment_bandage_legL" 0
+	 "ValveBiped.attachment_bandage_armL" 0
+	 "ValveBiped.attachment_armL_T" 0
+	 "ValveBiped.attachment_armR_T" 0
+	 "ValveBiped.L_weapon_bone" 0
+	 "ValveBiped.weapon_bone" 0
+	 "ValveBiped.weapon_bone_Clip" 0
+	 "ValveBiped.weapon_bone_extra" 0
+	 "ValveBiped.forward" 1
+	 "ValveBiped.weapon_bone_Clip2" 0
+	 "ValveBiped.weapon_bone_Clip2_Bullets" 0
+	 "ValveBiped.weapon_bolt_l" 0
+	 "ValveBiped.weapon_bone_Clip_Bullets" 0
+	 "ValveBiped.weapon_bolt" 0
+	 "ValveBiped.weapon_bolt_opposite" 0
+	 "ValveBiped.weapon_charger" 0
+}
+
+$animation "@namvet_gesture_head_downapexDelta_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_downapexDelta_corrective_animation.smd" {
+}
+
+$animation "@namvet_gesture_head_downloopDelta_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_downloopDelta_corrective_animation.smd" {
+}
+
+$animation "@namvet_gesture_head_twistLeftapexDelta_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_twistLeftapexDelta_corrective_animation.smd" {
+}
+
+$animation "@namvet_gesture_head_twistLeftloopDelta_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_twistLeftloopDelta_corrective_animation.smd" {
+}
+
+$animation "@namVet_head_no_corrective_animation" "gestures_producer_bq_anims\@namVet_head_no_corrective_animation.smd" {
+}
+
+$animation "@namvet_gesture_head_nod_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_nod_corrective_animation.smd" {
+}
+
+$animation "@namvet_gesture_head_yes_corrective_animation" "gestures_producer_bq_anims\@namvet_gesture_head_yes_corrective_animation.smd" {
+}
+
+$sequence "namvet_gesture_head_downapexDelta" {
+	"gestures_producer_bq_anims\namvet_gesture_head_downapexDelta.smd"
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_downapexDelta_corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	fps 30
+	weightlist "weights_namvet_gesture_head_downapexDelta"
+}
+
+$sequence "namvet_gesture_head_downloopDelta" {
+	"gestures_producer_bq_anims\namvet_gesture_head_downloopDelta.smd"
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_downloopDelta_corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	realtime
+	fps 24
+	loop
+	weightlist "weights_namvet_gesture_head_downapexDelta"
+}
+
+$sequence "namvet_gesture_head_twistLeftapexDelta" {
+	"gestures_producer_bq_anims\namvet_gesture_head_twistLeftapexDelta.smd"
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_twistLeftapexDelta_corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	fps 30
+	weightlist "weights_namvet_gesture_head_downapexDelta"
+}
+
+$sequence "namvet_gesture_head_twistLeftloopDelta" {
+	"gestures_producer_bq_anims\namvet_gesture_head_twistLeftloopDelta.smd"
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_twistLeftloopDelta_corrective_animation" 0
+	fadein 0.2
+	fadeout 0.2
+	hidden
+	realtime
+	fps 24
+	loop
+	weightlist "weights_namvet_gesture_head_downapexDelta"
+}
+
+$sequence "namVet_head_no" {
+	"gestures_producer_bq_anims\namVet_head_no.smd"
+	activity "ACT_GEST_HEAD_NO" 1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namVet_head_no_corrective_animation" 0
+	{ event AE_CL_BODYGROUP_SET_VALUE 0 "face 3" }
+	{ event AE_CL_BODYGROUP_SET_VALUE 63 "face 0" }
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+}
+
+$sequence "namvet_gesture_head_twistLeft" {
+	"gestures_producer_bq_anims\namvet_gesture_head_twistLeft.smd"
+	activity "ACT_GEST_HEAD_TWISTLEFT" 1
+	{ event AE_CL_BODYGROUP_SET_VALUE 0 "face 4" }
+	{ event AE_CL_BODYGROUP_SET_VALUE 43 "face 0" }
+	fadein 0.2
+	fadeout 0.2
+	iklock "rfoot" 1 0
+	iklock "lfoot" 1 0
+	keyvalues
+	{
+		faceposer 
+		{
+			"type" "gesture"
+			"tags"			 
+			{
+				"apex" "6"
+				"extreme" "11"
+				"loop" "17"
+				"end" "29"
+			}
+			"entrytag" "apex"
+			"thumbnail_frame" "11"
+		}
+	}
+	blendlayer "namvet_gesture_head_twistLeftapexDelta" 0 0 17 17
+	blendlayer "namvet_gesture_head_twistLeftloopDelta" 0 17 29 45 spline
+	fps 30
+	weightlist "weights_namvet_gesture_head_twistLeft"
+}
+
+$sequence "namvet_gesture_head_down" {
+	"gestures_producer_bq_anims\namvet_gesture_head_down.smd"
+	activity "ACT_GEST_HEAD_DOWN" 1
+	{ event AE_CL_BODYGROUP_SET_VALUE 0 "face 3" }
+	{ event AE_CL_BODYGROUP_SET_VALUE 40 "face 0" }
+	fadein 0.2
+	fadeout 0.2
+	iklock "rfoot" 1 0
+	iklock "lfoot" 1 0
+	keyvalues
+	{
+		faceposer 
+		{
+			"type" "gesture"
+			"tags"			 
+			{
+				"apex" "6"
+				"extreme" "14"
+				"loop" "21"
+				"end" "24"
+			}
+			"entrytag" "apex"
+			"thumbnail_frame" "14"
+		}
+	}
+	blendlayer "namvet_gesture_head_downapexDelta" 0 0 21 21
+	blendlayer "namvet_gesture_head_downloopDelta" 0 21 24 42 spline
+	fps 30
+	weightlist "weights_namvet_gesture_head_twistLeft"
+}
+
+$sequence "namvet_gesture_head_nod" {
+	"gestures_producer_bq_anims\namvet_gesture_head_nod.smd"
+	activity "ACT_GEST_HEAD_NOD" 1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_nod_corrective_animation" 0
+	{ event AE_CL_BODYGROUP_SET_VALUE 0 "face 2" }
+	{ event AE_CL_BODYGROUP_SET_VALUE 32 "face 0" }
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	weightlist "weights_namvet_gesture_head_nod"
+}
+
+$sequence "namvet_gesture_head_yes" {
+	"gestures_producer_bq_anims\namvet_gesture_head_yes.smd"
+	activity "ACT_GEST_HEAD_YES" 1
+	delta
+	// Crowbar writes this subtract option to prevent jigglebone and poseparameter problems when delta sequences are recompiled.
+	subtract "@namvet_gesture_head_yes_corrective_animation" 0
+	{ event AE_CL_BODYGROUP_SET_VALUE 0 "face 1" }
+	{ event AE_CL_BODYGROUP_SET_VALUE 34 "face 0" }
+	fadein 0.2
+	fadeout 0.2
+	fps 30
+	weightlist "weights_namvet_gesture_head_nod"
+}

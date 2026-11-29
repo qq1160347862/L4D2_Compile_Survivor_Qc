@@ -1,0 +1,9 @@
+$cdmaterials "models\survivors\TeenAngst\"
+$cdmaterials "models\survivors\"
+$cdmaterials ""
+
+/*$texturegroup "skinfamilies"
+{
+	{ "zoey_head"    "zoey_color"    }
+	{ "zoey_head_it" "zoey_color_it" }
+}*/

@@ -1,0 +1,16 @@
+# nekomdl 的 -outdir 指向模板根目录，编译产物统一落在根目录的 models/ 下
+/models/
+
+# 封包脚本生成的子包目录（每个子包单独打成 VPK，不入库）
+封包/*_8人包/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Windows / 编辑器噪音
+Thumbs.db
+.vscode/
+.idea/
+*.bak
+*.orig

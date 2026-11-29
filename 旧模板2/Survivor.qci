@@ -1,0 +1,265 @@
+// by Starfelll https://github.com/Starfelll/L4D2_Utils/tree/master/ultimate_survivor_qc
+// Must be used with nekomdl(https://steamcommunity.com/sharedfiles/filedetails/?id=3142607978)
+$FileBufferSize 32
+$DefineVariable custom_model_name "模型名称"
+$DefineVariable pps_z_delta 0  // 调整根骨的垂直位置正数为下，负数为上
+// 关于以下两参数，分别在DefineBones.qci中的calf和foot骨骼中使用，用于调整小腿外翻和脚的垂直位置
+// $DefineBone "ValveBiped.Bip01_L_Calf" "ValveBiped.Bip01_L_Thigh" 1 1 4 5 1 4 0 0 0 $calf_ik_fix$ 0 0
+// $DefineBone "ValveBiped.Bip01_R_Calf" "ValveBiped.Bip01_R_Thigh" 1 1 4 5 1 4 0 0 0 -$calf_ik_fix$ 0 0
+
+// $DefineBone "ValveBiped.Bip01_L_Foot" "ValveBiped.Bip01_L_Calf" 1 1 4 5 1 4 0 $foot_ik_fix$ 0 0 0 0
+// $DefineBone "ValveBiped.Bip01_R_Foot" "ValveBiped.Bip01_R_Calf" 1 1 4 5 1 4 0 $foot_ik_fix$ 0 0 0 0
+
+// 1 1 4 5 1 4 骨骼根部x,y,z 骨骼尾端x,y,z
+$DefineVariable foot_ik_fix 0  // 1、2、3...
+$DefineVariable calf_ik_fix 0  // 0.5开始调试
+
+$NekoModel "faceeffect" {
+ 
+    // 定义emotion集合中(集合包括骨架和网格)的face子集 (注意！修改器的法线不会被设置)
+	studio "gltf/emotion.glb" innode "face"
+	eyeball righteye "ValveBiped.Bip01_Head1" -1.45 -2.4 61.54 "face" 1.00 4 "iris_unused" 1.4
+    eyeball lefteye  "ValveBiped.Bip01_Head1" 1.45 -2.4 61.54 "face" 1.00 -4 "iris_unused" 1.4
+    eyelid upper "frame01" -0.5 "frame02" 0.09 "frame03" 0.11 "righteye" "lefteye"
+	eyelid lower "frame01" -0.5 "frame02" -0.09 "frame04" -0.11 "righteye" "lefteye"
+
+    // studio "gltf/emotion.glb" innode "face_star"  
+	// studio "gltf/emotion.glb" innode "face_happy" 
+	// studio "gltf/emotion.glb" innode "face_shy"   
+    // studio "gltf/emotion.glb" innode "face_angry" 
+
+    // eyeball righteye2 "ValveBiped.Bip01_Head1" -1.45 -2.4 61.54 "face" 1.00 4 "iris_unused" 1.4
+    // eyeball lefteye2  "ValveBiped.Bip01_Head1" 1.45 -2.4 61.54 "face" 1.00 -4 "iris_unused" 1.4
+    // eyelid upper "frame01" -0.5 "frame02" 0.09 "frame03" 0.11 "righteye2" "lefteye2"
+	// eyelid lower "frame01" -0.5 "frame02" -0.09 "frame04" -0.11 "righteye2" "lefteye2"
+
+
+    // mouth 0 "mouth" "ValveBiped.Bip01_Head1" 0 1 0
+	// $include "qci/flex_rules.qci"
+	// $include "qci/flex_rules_simple.qci"
+}
+
+// 使用dmx编辑，修改器自动被设置
+// $NekoModel "faceeffect" {
+ 
+//     studio "dmx/face.dmx"
+// 	eyeball righteye "ValveBiped.Bip01_Head1" -1.45 -2.4 61.54 "face" 1.00 4 "iris_unused" 1.4
+//     eyeball lefteye  "ValveBiped.Bip01_Head1" 1.45 -2.4 61.54 "face" 1.00 -4 "iris_unused" 1.4
+//     eyelid upper "frame01" -0.5 "frame02" 0.09 "frame03" 0.11 "righteye" "lefteye"
+// 	eyelid lower "frame01" -0.5 "frame02" -0.09 "frame04" -0.11 "righteye" "lefteye"
+    
+
+//     studio "dmx/face_star.dmx"
+// 	studio "dmx/face_happy.dmx"
+// 	studio "dmx/face_shy.dmx"
+//     eyeball righteye2 "ValveBiped.Bip01_Head1" -1.45 -2.4 61.54 "face" 1.00 4 "iris_unused" 1.4
+//     eyeball lefteye2  "ValveBiped.Bip01_Head1" 1.45 -2.4 61.54 "face" 1.00 -4 "iris_unused" 1.4
+//     eyelid upper "frame01" -0.5 "frame02" 0.09 "frame03" 0.11 "righteye2" "lefteye2"
+// 	eyelid lower "frame01" -0.5 "frame02" -0.09 "frame04" -0.11 "righteye2" "lefteye2"
+
+//     studio "dmx/face_angry.dmx"
+
+//     mouth 0 "mouth" "ValveBiped.Bip01_Head1" 0 1 0
+// 	// $include "qci/flex_rules.qci"
+// 	$include "qci/flex_rules_simple.qci"
+// }
+
+$include "bodygroup.qci"
+
+$surfaceprop "flesh"
+$contents "solid"
+$illumposition 0 -0.861 33.401
+$eyeposition 0 0 60
+$maxeyedeflection 30
+$forcephonemecrossfade
+$ambientboost
+$mostlyopaque
+
+$include "materials.qci"
+
+$include "qci/attachment.qci"
+
+$include "qci/box.qci"
+
+$include "qci/bone.qci"
+
+$Include "DefineBones.qci"
+
+$include "flexbone.qci"
+
+$proceduralbones "survivor.vrd"
+
+$include "qci/animation.qci"
+
+$IF survivor_name == "Bill"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceBill.qci"
+$ELIF survivor_name == "Coach"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceCoach_fixed.qci"
+$ELIF survivor_name == "Ellis"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceEllis.qci"
+$ELIF survivor_name == "Francis"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceFrancis_fixed.qci"
+$ELIF survivor_name == "Louis"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceLouis_fixed.qci"
+$ELIF survivor_name == "Nick"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceNick_fixed.qci"
+$ELIF survivor_name == "Rochelle"
+    $DefineVariable role_animation "animation/Anims_RigToZoey_ReplaceRochelle.qci"
+$ELIF survivor_name == "Zoey"
+    $DefineVariable role_animation "animation/Anim_Zoey.qci"
+$ELIF survivor_name == "Francis_light"
+    $DefineVariable role_animation "animation/survivor_biker_light_animation.qci"
+$ELIF survivor_name == "Zoey_light"
+    $DefineVariable role_animation "animation/survivor_teenangst_light_animation.qci"
+$Else
+    $DefineVariable role_animation ""
+$EndIF
+
+$Include $role_animation$
+
+$KeyValues
+{
+$IFDef custom_model_name
+    "purple_mood" {
+        "name" $custom_model_name$
+        "name_suffix" $survivor_name$
+        // "player_foot" {
+        //     "body_group" "shoe"
+        //     "0" "1.5,-1.0"
+        //     "1" "-0.7,-23.0"
+        // }
+        "scale" "1"
+    }
+$EndIF
+    usqc "3.7"
+}
+
+$IFDef l4n_survivor
+    $ModelName l4n/s/$l4n_survivor_dir$/survivor_$survivor$.mdl
+$EndIF
+
+// $IFDef release
+//     $IFDef main_mdl
+//         $ModelName l4n/s/$l4n_survivor_dir$/3.mdl
+//     $EndIf
+//     $InternalName l4n/s/$l4n_survivor_dir$/3.mdl
+// $EndIF
+
+/*
+    Nick	  gambler     1.0
+    Ellis	  mechanic    0.955
+    Rochelle  producer    0.888
+    Coach	  coach       1.05
+
+    Bill	  namvet
+    Louis	  manager     1.05
+    Francis	  biker       1.05
+    Zoey	  teenangst
+*/
+
+/* CRC32
+88C2DD03 *survivor_biker.dx90.vtx
+904763B8 *survivor_biker.mdl
+63C74378 *survivor_biker.phy
+A2F3B355 *survivor_biker.vvd
+37D5E368 *survivor_biker_light.ani
+AFA4CB8A *survivor_biker_light.dx90.vtx
+317F8FB8 *survivor_biker_light.mdl
+F1257D28 *survivor_biker_light.phy
+35D83509 *survivor_biker_light.vvd
+9140C457 *survivor_coach.dx90.vtx
+520C9E3C *survivor_coach.mdl
+9683D547 *survivor_coach.phy
+D1BE3D81 *survivor_coach.vvd
+6C96ACE6 *survivor_gambler.dx90.vtx
+21A71C72 *survivor_gambler.mdl
+DAA8E226 *survivor_gambler.phy
+4490746C *survivor_gambler.vvd
+020AAC41 *survivor_manager.dx90.vtx
+70111265 *survivor_manager.mdl
+DC493392 *survivor_manager.phy
+DBFF8EF8 *survivor_manager.vvd
+88C259E4 *survivor_mechanic.dx90.vtx
+0F89E120 *survivor_mechanic.mdl
+8DE348E4 *survivor_mechanic.phy
+92A85AD1 *survivor_mechanic.vvd
+13C7ED62 *survivor_namvet.dx90.vtx
+125077F5 *survivor_namvet.mdl
+5D9881C3 *survivor_namvet.phy
+DF073902 *survivor_namvet.vvd
+2C3050E2 *survivor_producer.dx90.vtx
+56EA05E0 *survivor_producer.mdl
+AF75682D *survivor_producer.phy
+85A356C9 *survivor_producer.vvd
+E7CA3A3F *survivor_teenangst.dx90.vtx
+6FD357A6 *survivor_teenangst.mdl
+A5A57E37 *survivor_teenangst.phy
+9B8303B0 *survivor_teenangst.vvd
+E6C64B04 *survivor_teenangst_light.ani
+36D9BD3B *survivor_teenangst_light.dx90.vtx
+838933E0 *survivor_teenangst_light.mdl
+0D55BCE9 *survivor_teenangst_light.phy
+5AECE422 *survivor_teenangst_light.vvd
+B077C07A *anim_biker.ani
+6D516102 *anim_biker.mdl
+99DC573C *anim_coach.ani
+424C691F *anim_coach.mdl
+9E871CAF *anim_gambler.ani
+1B4085AB *anim_gambler.mdl
+07FB7BD7 *anim_gestures.ani
+D07CA7A5 *anim_gestures.mdl
+6016B69C *anim_mechanic.ani
+04C3311B *anim_mechanic.mdl
+80AB4863 *anim_namvet.ani
+A3152B6B *anim_namvet.mdl
+3A384521 *anim_producer.ani
+7D95F7EC *anim_producer.mdl
+B8BFEAC2 *anim_teenangst.ani
+C5E93D4C *anim_teenangst.mdl
+4A994688 *gestures_biker.ani
+8B730EDB *gestures_biker.mdl
+E864B949 *gestures_coach.ani
+40CBA69F *gestures_coach.mdl
+445B23C2 *gestures_gambler.ani
+54067C42 *gestures_gambler.mdl
+4B8C4335 *gestures_mechanic.ani
+C106C76A *gestures_mechanic.mdl
+C55EF4EA *gestures_namvet.ani
+13A80BB6 *gestures_namvet.mdl
+B262ABF5 *gestures_producer.ani
+D7215B0C *gestures_producer.mdl
+5B1B2909 *gestures_teenangst.ani
+DB7B14BE *gestures_teenangst.mdl
+
+B077C07A *anim_biker.ani
+6D516102 *anim_biker.mdl
+99DC573C *anim_coach.ani
+424C691F *anim_coach.mdl
+9E871CAF *anim_gambler.ani
+1B4085AB *anim_gambler.mdl
+07FB7BD7 *anim_gestures.ani
+D07CA7A5 *anim_gestures.mdl
+6016B69C *anim_mechanic.ani
+04C3311B *anim_mechanic.mdl
+80AB4863 *anim_namvet.ani
+A3152B6B *anim_namvet.mdl
+3A384521 *anim_producer.ani
+7D95F7EC *anim_producer.mdl
+B8BFEAC2 *anim_teenangst.ani
+C5E93D4C *anim_teenangst.mdl
+4A994688 *gestures_biker.ani
+8B730EDB *gestures_biker.mdl
+E864B949 *gestures_coach.ani
+40CBA69F *gestures_coach.mdl
+445B23C2 *gestures_gambler.ani
+54067C42 *gestures_gambler.mdl
+4B8C4335 *gestures_mechanic.ani
+C106C76A *gestures_mechanic.mdl
+C55EF4EA *gestures_namvet.ani
+13A80BB6 *gestures_namvet.mdl
+B262ABF5 *gestures_producer.ani
+D7215B0C *gestures_producer.mdl
+5B1B2909 *gestures_teenangst.ani
+DB7B14BE *gestures_teenangst.mdl
+
+*/

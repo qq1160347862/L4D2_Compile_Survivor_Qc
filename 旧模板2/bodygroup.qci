@@ -1,0 +1,53 @@
+$BodyGroup "body"
+{
+	studio "smd/body.smd"
+	blank
+}
+
+$BodyGroup "⭐body"
+{
+	studio "smd/body.smd"
+	blank
+}
+
+$NekoModel "other" {
+    studio "dmx/other.dmx"
+    // l4n的模型选项会显示分组名为l4n的控制器
+    flex "my_flex1"		// blender形态键名称
+    flexcontroller l4n range 0 1 "形态键控制器1"	// source开关名称
+    "%my_flex1" = "形态键控制器1"
+
+    flex "my_flex2"
+    flexcontroller l4n range 0 1 "形态键控制器2"
+    "%my_flex2" = "形态键控制器2"
+}
+// 推荐用！   dmx格式5-18版本容易编译不过
+$Model "other" "smd/other.smd" {
+    // ...
+    flexfile "smd/other.vta" {
+        defaultflex frame 0
+        // .....
+
+        flex "my_flex1"         frame 1
+        flex "my_flex2"         frame 2
+    }
+    // .....
+
+    flexcontroller l4n range 0 1 "形态键控制器1"    
+    "%my_flex1" = "形态键控制器1"
+
+    flexcontroller l4n range 0 1 "形态键控制器2"    
+    "%my_flex2" = "形态键控制器2"
+}
+// 集合导入，使用前注意把骨架一同放入集合中再导出
+$NekoModel "other" {
+    studio "gltf/others.glb" innode "other"
+
+    flex "my_flex1"		
+    flexcontroller l4n range 0 1 "形态键控制器1"	
+    "%my_flex1" = "形态键控制器1"
+
+    flex "my_flex2"
+    flexcontroller l4n range 0 1 "形态键控制器2"
+    "%my_flex2" = "形态键控制器2"
+}
